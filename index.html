@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hộp Quà</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffecd2,#fcb69f);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+.gift{
+    position:relative;
+    width:180px;
+    height:160px;
+    margin:auto;
+    cursor:pointer;
+}
+
+.box{
+    width:180px;
+    height:120px;
+    background:#ff5c8a;
+    position:absolute;
+    bottom:0;
+    border-radius:8px;
+}
+
+.ribbon-v{
+    position:absolute;
+    width:24px;
+    height:120px;
+    background:#fff;
+    left:78px;
+}
+
+.ribbon-h{
+    position:absolute;
+    width:180px;
+    height:24px;
+    background:#fff;
+    top:48px;
+}
+
+.lid{
+    position:absolute;
+    width:190px;
+    height:40px;
+    background:#ff3d71;
+    left:-5px;
+    top:0;
+    border-radius:8px;
+    transition:0.8s;
+    transform-origin:left bottom;
+}
+
+.lid::before{
+    content:"🎀";
+    font-size:40px;
+    position:absolute;
+    left:50%;
+    top:-28px;
+    transform:translateX(-50%);
+}
+
+.message{
+    margin-top:40px;
+    font-size:30px;
+    color:lightsalmon ;
+    font-weight:bold;
+    opacity:0;
+    transform:scale(.5);
+    transition:1s;
+}
+
+.open .lid{
+    transform:rotate(-120deg) translateY(-20px);
+}
+
+.open .message{
+    opacity:1;
+    transform:scale(1);
+}
+
+.flower{
+    position:absolute;
+    font-size:24px;
+    pointer-events:none;
+    user-select:none;
+    animation:flowerFall 4s linear forwards;
+}
+
+@keyframes flowerFall{
+    0%{
+        transform:translate(0,0) rotate(0deg) scale(0.5);
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+            translate(var(--x),650px)
+            rotate(720deg)
+            scale(1.2);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container" id="container">
+
+<div class="gift" id="gift">
+    <div class="lid"></div>
+
+    <div class="box">
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+    </div>
+</div>
+
+<div class="message" id="message">
+✨ Gửi cổ chút hoa thay lời chúc ✨
+</div>
+
+</div>
+
+<script>
+
+const gift=document.getElementById("gift");
+const container=document.getElementById("container");
+
+gift.onclick=function(){
+
+gift.classList.add("open");
+container.classList.add("open");
+
+const flowers = ["🌼","🌸","🌺","🌻","🌷"];
+
+for (let i = 0; i < 120; i++) {
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+
+    // Vị trí ngẫu nhiên trên toàn màn hình
+    flower.style.left = Math.random() * window.innerWidth + "px";
+    flower.style.top = (-Math.random() * 200) + "px";
+
+    // Hướng bay ngẫu nhiên
+    flower.style.setProperty(
+        "--x",
+        (Math.random() * 300 - 150) + "px"
+    );
+
+    // Kích thước ngẫu nhiên
+    flower.style.fontSize = (20 + Math.random() * 18) + "px";
+
+    // Thời gian rơi khác nhau
+    flower.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    // Xuất hiện lệch thời gian để tự nhiên hơn
+    flower.style.animationDelay = (Math.random() * 1.5) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 7000);
+}
+
+gift.onclick=null;
+
+}
+
+</script>
+
+</body>
+</html>
